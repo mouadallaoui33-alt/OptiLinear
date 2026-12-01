@@ -572,8 +572,11 @@ if lancer:
             probleme += a * x + b * y == d
 
     try:
-        probleme.solve(pulp.PULP_CBC_CMD(msg=False))
-    except pulp.PulpSolverError as e:
+        if hasattr(pulp, "PULP_CBC_CMD"):
+            probleme.solve(pulp.PULP_CBC_CMD(msg=False))
+        else:
+            probleme.solve()  # solveur par défaut (PuLP 4+)
+    except Exception as e:
         alerte(f"Erreur du solveur CBC : {e}", "erreur")
         st.stop()
 
