@@ -553,8 +553,13 @@ if lancer:
 
     probleme = pulp.LpProblem("Optimisation", sens)
 
-    x = pulp.LpVariable("x", lowBound=0)
-    y = pulp.LpVariable("y", lowBound=0)
+    # PuLP 4+ : variables créées via le problème ; PuLP 2/3 : LpVariable
+    if hasattr(probleme, "add_variable"):
+        x = probleme.add_variable("x", lowBound=0)
+        y = probleme.add_variable("y", lowBound=0)
+    else:
+        x = pulp.LpVariable("x", lowBound=0)
+        y = pulp.LpVariable("y", lowBound=0)
 
     probleme += c1 * x + c2 * y
 
