@@ -6,7 +6,7 @@ import streamlit as st
 import pulp
 
 st.set_page_config(
-    page_title="LineaVision · PL",
+    page_title="OptiLinear · PL",
     page_icon="🧭",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -455,7 +455,7 @@ def modele_latex(mode, c1, c2, contraintes):
 # ----------------------------------------------------------------------
 with st.sidebar:
     st.markdown(
-        '<div class="side-logo">🧭 LineaVision</div>'
+        '<div class="side-logo">🧭 OptiLinear</div>'
         '<div class="side-sub">Panneau de configuration</div>',
         unsafe_allow_html=True
     )
@@ -494,7 +494,7 @@ with st.sidebar:
 st.markdown(
     '<div class="hero">'
     '<div class="hero-badge">◆ Recherche opérationnelle</div>'
-    '<div class="hero-titre">Linea<span>Vision</span></div>'
+    '<div class="hero-titre">Opti<span>Linear</span></div>'
     '<div class="hero-texte">Modélise, résous et visualise tes programmes '
     'linéaires à deux variables — méthode graphique &amp; solveur CBC.</div>'
     '</div>',
